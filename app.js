@@ -82,46 +82,80 @@ function play(media) {
     if (error.name === 'NotAllowedError' && media === active) syncPlayer();
   });
 }
-let preview, previewTimer, works, workIndex, filter = 'all';
+let preview, previewCard, previewTimer, works, workIndex, filter = 'all';
 onSelect('#years', value => {
   filter = value;
   renderGallery();
 });
 function stopPreview() {
   clearTimeout(previewTimer);
+  if (previewCard) {
+    previewCard.classList.remove('previewing');
+    previewCard = null;
+  }
   if (!preview) return;
+  const vid = preview.querySelector('video');
   preview.remove();
-  unload(preview);
+  if (vid) unload(vid);
   preview = null;
 }
-// Skip black leaders and crop the two masters with baked-in letterboxing.
-// The full player always uses the complete, uncropped source.
-const previewCuts = {
-  'comm-2504-xunxian-ep1': [1.6],
-  'comm-2506-xunxian-ep3': [1.6],
-  'comm-2510-yili-goldcan': [3.2],
-  'comm-2516-huawei-vosa': [1.6],
-  'comm-2603-superplayer-trailer': [5.4, 1.29],
-  'comm-2611-meituan': [3.2, 1.34]
-};
 function addPreview(card, box, item) {
-  card.onpointerenter = e => {
+  box.onpointerenter = e => {
     if (e.pointerType === 'touch' || !matchMedia('(any-pointer: fine)').matches ||
         document.hidden || $('dialog[open]')) return;
     stopPreview();
     previewTimer = setTimeout(() => {
-      preview = silentVideo();
-      preview.src = item.video;
-      const cut = previewCuts[item.id];
-      if (cut) {
-        preview.currentTime = cut[0];
-        if (cut[1]) preview.style.scale = cut[1];
+      const rect = box.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const pw = item.previewWidth || item.width || 16;
+      const ph = item.previewHeight || item.height || 9;
+      const ratio = pw / ph;
+
+      let sw, sh;
+      if (ratio >= 1.35) {
+        sw = Math.min(Math.round(rect.width * 1.34), innerWidth - 28);
+        sh = Math.round(sw / ratio);
+      } else if (ratio >= 0.92) {
+        sw = Math.min(Math.round(rect.width * 1.06), innerWidth - 28);
+        sh = Math.round(sw / ratio);
+      } else if (ratio >= 0.72) {
+        sh = Math.round(rect.height * 1.01);
+        sw = Math.round(sh * ratio);
+      } else {
+        sh = Math.round(rect.height * 1.02);
+        sw = Math.round(sh * ratio);
       }
-      box.append(preview);
-      play(preview);
-    }, 150);
+
+      let leftPx = (rect.left - cardRect.left) + (rect.width - sw) / 2;
+      const absLeft = cardRect.left + leftPx;
+      if (absLeft < 14) leftPx += (14 - absLeft);
+      else if (absLeft + sw > innerWidth - 14) leftPx -= (absLeft + sw - (innerWidth - 14));
+      const topPx = (rect.top - cardRect.top) + (rect.height - sh) / 2;
+
+      const stage = el('span', null, 'preview-stage');
+      stage.style.width = sw + 'px';
+      stage.style.height = sh + 'px';
+      stage.style.left = Math.round(leftPx) + 'px';
+      stage.style.top = Math.round(topPx) + 'px';
+
+      const video = silentVideo();
+      video.src = item.previewVideo || item.video;
+      video.onplaying = () => {
+        video.classList.add('visible');
+        stage.classList.add('visible');
+        card.classList.add('previewing');
+      };
+
+      stage.append(video);
+      card.append(stage);
+      preview = stage;
+      previewCard = card;
+      play(video);
+    }, 160);
   };
-  card.onpointerleave = stopPreview;
+  box.onpointerleave = stopPreview;
 }
 function renderGallery() {
   stopPreview();

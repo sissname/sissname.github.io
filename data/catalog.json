@@ -1,5 +1,5 @@
 {
-  "version": "4.2",
+  "version": "4.3",
   "site": {
     "title": "SHANSHAN",
     "subtitle": "AIGC 导演 · 跨媒介视觉与互动创作者",
@@ -37,7 +37,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2401-river-life.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2402-river-pottery",
@@ -65,7 +68,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2402-river-pottery.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2501-tcl-tv",
@@ -93,7 +99,10 @@
           "width": 1536,
           "height": 1920
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2501-tcl-tv.mp4",
+      "previewWidth": 576,
+      "previewHeight": 720
     },
     {
       "id": "comm-2502-tcl-fridge",
@@ -121,7 +130,10 @@
           "width": 1536,
           "height": 1920
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2502-tcl-fridge.mp4",
+      "previewWidth": 576,
+      "previewHeight": 720
     },
     {
       "id": "comm-2503-tcl-ac",
@@ -149,7 +161,10 @@
           "width": 1536,
           "height": 1920
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2503-tcl-ac.mp4",
+      "previewWidth": 576,
+      "previewHeight": 720
     },
     {
       "id": "comm-2504-xunxian-ep1",
@@ -177,7 +192,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2504-xunxian-ep1.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2505-xunxian-ep2",
@@ -205,7 +223,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2505-xunxian-ep2.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2506-xunxian-ep3",
@@ -233,7 +254,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2506-xunxian-ep3.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2507-xunxian-ep4",
@@ -261,7 +285,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2507-xunxian-ep4.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2508-xunxian-ep5",
@@ -289,7 +316,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2508-xunxian-ep5.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2509-xunxian-ep6",
@@ -317,7 +347,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2509-xunxian-ep6.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2510-yili-goldcan",
@@ -345,7 +378,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2510-yili-goldcan.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2512-mizone-lowpoly",
@@ -373,7 +409,10 @@
           "width": 1080,
           "height": 1906
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2512-mizone-lowpoly.mp4",
+      "previewWidth": 408,
+      "previewHeight": 720
     },
     {
       "id": "comm-2513-harmony-autoshow",
@@ -401,7 +440,10 @@
           "width": 1080,
           "height": 1920
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2513-harmony-autoshow.mp4",
+      "previewWidth": 404,
+      "previewHeight": 720
     },
     {
       "id": "comm-2514-wuyishan",
@@ -429,7 +471,10 @@
           "width": 2560,
           "height": 312
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2514-wuyishan.mp4",
+      "previewWidth": 780,
+      "previewHeight": 260
     },
     {
       "id": "comm-2515-jd-thunder",
@@ -457,7 +502,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2515-jd-thunder.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2516-huawei-vosa",
@@ -485,7 +533,10 @@
           "width": 1080,
           "height": 1920
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2516-huawei-vosa.mp4",
+      "previewWidth": 404,
+      "previewHeight": 720
     },
     {
       "id": "comm-2517-spdb-marathon",
@@ -513,7 +564,10 @@
           "width": 1080,
           "height": 1920
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2517-spdb-marathon.mp4",
+      "previewWidth": 404,
+      "previewHeight": 720
     },
     {
       "id": "comm-2518-hema-telunsu",
@@ -541,7 +595,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2518-hema-telunsu.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2601-bubble",
@@ -569,7 +626,10 @@
           "width": 1440,
           "height": 1440
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2601-bubble.mp4",
+      "previewWidth": 720,
+      "previewHeight": 720
     },
     {
       "id": "comm-2602-tcl-milan",
@@ -605,7 +665,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2602-tcl-milan.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2603-superplayer-trailer",
@@ -633,7 +696,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2603-superplayer-trailer.mp4",
+      "previewWidth": 720,
+      "previewHeight": 306
     },
     {
       "id": "comm-2604-superplayer-ep1",
@@ -661,7 +727,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2604-superplayer-ep1.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2605-superplayer-ep2",
@@ -689,7 +758,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2605-superplayer-ep2.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2606-superplayer-ep3",
@@ -717,7 +789,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2606-superplayer-ep3.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2607-superplayer-ep4",
@@ -745,7 +820,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2607-superplayer-ep4.mp4",
+      "previewWidth": 720,
+      "previewHeight": 404
     },
     {
       "id": "comm-2608-yili-commentary",
@@ -773,7 +851,10 @@
           "width": 1080,
           "height": 1920
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2608-yili-commentary.mp4",
+      "previewWidth": 404,
+      "previewHeight": 720
     },
     {
       "id": "comm-2609-yili-livestream",
@@ -801,7 +882,10 @@
           "width": 1080,
           "height": 1920
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2609-yili-livestream.mp4",
+      "previewWidth": 404,
+      "previewHeight": 720
     },
     {
       "id": "comm-2610-ambrosial",
@@ -829,7 +913,10 @@
           "width": 1072,
           "height": 1920
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2610-ambrosial.mp4",
+      "previewWidth": 402,
+      "previewHeight": 720
     },
     {
       "id": "comm-2611-meituan",
@@ -857,7 +944,10 @@
           "width": 1920,
           "height": 1080
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2611-meituan.mp4",
+      "previewWidth": 720,
+      "previewHeight": 306
     },
     {
       "id": "comm-2612-freshgrowth",
@@ -885,7 +975,10 @@
           "width": 1080,
           "height": 1920
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2612-freshgrowth.mp4",
+      "previewWidth": 404,
+      "previewHeight": 720
     },
     {
       "id": "comm-2613-nanjing-jlc",
@@ -913,7 +1006,10 @@
           "width": 1920,
           "height": 1836
         }
-      ]
+      ],
+      "previewVideo": "media/previews/comm-2613-nanjing-jlc.mp4",
+      "previewWidth": 720,
+      "previewHeight": 688
     }
   ],
   "creations": [
