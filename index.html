@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>SHANSHAN</title>
+  <link rel="icon" type="image/svg+xml" href="./brand/mark-seed.svg">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./data/catalog.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="#commercial">
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="6 6 112 146" fill="currentColor">
+        <circle cx="20" cy="20" r="10.29"/>
+        <path d="M92.478,12.674L63.443,42.488A4.83,4.83 0 0 0 69.336,50.03L105.288,29.071A10.5,10.5 0 1 0 92.478,12.674Z"/>
+        <path d="M92.703,52.45L54.091,89.773A4.83,4.83 0 0 0 60.005,97.343L105.56,68.907A10.5,10.5 0 1 0 92.703,52.45Z"/>
+        <path d="M92.868,92.294L43.135,138.32A4.83,4.83 0 0 0 49.061,145.906L105.752,108.784A10.5,10.5 0 1 0 92.868,92.294Z"/>
+      </svg>
+      SHANSHAN
+    </a>
+    <nav aria-label="作品导航">
+      <a href="#commercial">商业案例</a><a href="#creations">个人创作</a>
+      <a href="#music">音乐</a><a href="#games">互动游戏</a><a href="#about">关于</a>
+    </nav>
+    <div class="utilities">
+      <div id="mini" hidden>
+        <a href="#music"></a><button aria-label="暂停音乐"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+      </div>
+      <div id="theme" class="switch" role="group" aria-label="外观">
+        <button data-value="dark">夜</button> / <button data-value="light">昼</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p id="status" role="status">正在读取作品目录…</p>
+    <section id="commercial" hidden aria-label="商业案例">
+      <div class="row toolbar">
+        <div id="years" class="switch" role="group" aria-label="筛选年份">
+          <button data-value="all" aria-pressed="true"></button>
+          <button data-value="2026">2026</button><button data-value="2025">2025</button><button data-value="2024">2024</button>
+        </div>
+        <div id="sort" class="switch" role="group" aria-label="排列顺序">
+          <button data-value="asc" aria-pressed="true">时间先后</button> /
+          <button data-value="desc" aria-pressed="false">最新优先</button>
+        </div>
+      </div>
+      <div id="grid"></div>
+    </section>
+    <section id="creations" hidden aria-label="个人创作">
+      <div id="viewport" tabindex="0" aria-label="拖动、滚轮或方向键漫游画廊"><div id="plane"></div></div>
+    </section>
+    <section id="music" hidden aria-label="音乐">
+      <div id="theater"><div><video id="mv" controls playsinline preload="none" draggable="false" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture></video><button id="backAudio">切回纯音频</button></div></div>
+      <div class="cinema">
+        <h2>原创横版 MV 放映</h2>
+        <div id="deck"></div>
+      </div>
+      <div class="stage">
+        <audio id="audio" preload="metadata" draggable="false" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture></audio>
+        <div class="now">
+          <div><h1 id="song"></h1><p id="credits" class="meta"></p></div>
+        </div>
+        <div class="transport">
+          <button id="prev" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zm14 0L8 12l11 7z"/></svg></button>
+          <button id="play" aria-label="播放">
+            <svg viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+          </button>
+          <button id="next" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg></button>
+          <div class="volume">
+            <button id="mute" aria-label="静音"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z"/><g stroke="currentColor" fill="none" stroke-width="1.7"><path d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path d="m15 9 6 6m0-6-6 6"/></g></svg></button>
+            <div id="volume" class="timeline" role="slider" aria-label="音量" tabindex="0"></div>
+          </div>
+        </div>
+        <div class="clock meta">
+          <span id="elapsed">00:00</span>
+          <div id="seek" class="timeline" role="slider" aria-label="播放进度" tabindex="0"><span></span></div>
+          <span id="duration"></span>
+        </div>
+        <p id="musicError" role="status"></p>
+      </div>
+      <div class="listening">
+        <div id="tracks" aria-label="曲目名录"></div>
+        <div class="lyrics"><h2>歌词</h2><div id="words" tabindex="0"></div></div>
+      </div>
+    </section>
+    <section id="games" hidden aria-label="互动游戏">
+      <div id="gameList" role="group" aria-label="切换游戏"></div>
+      <div class="row gameInfo">
+        <div>
+          <h1 id="gameName"></h1><span class="meta" id="genre"></span>
+          <p id="gameSummary"></p>
+        </div>
+      </div>
+      <div class="stages">
+        <div class="row stage-label"><span>宣传短片</span><button id="sound">开启声音</button></div>
+        <div class="row stage-label live">
+          <span>实机互动 · 可直接操作</span>
+          <div class="actions"><button id="trial">重新载入</button><button id="immersive">全屏 ↗</button></div>
+        </div>
+        <div class="promo protected-media" aria-label="宣传视频">
+          <video id="promo" muted loop playsinline draggable="false" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture></video>
+          <span class="media-shield"></span>
+        </div>
+        <div id="gameStage" aria-label="实机试玩界面"></div>
+      </div>
+    </section>
+    <section id="about" hidden aria-label="关于"></section>
+  </main>
+
+  <dialog id="workDialog" closedby="any" aria-labelledby="workTitle">
+    <header class="row"><h2 id="workTitle"></h2><button data-close>关闭</button></header>
+    <video controls playsinline id="screen" draggable="false" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture></video>
+    <div id="episodes" class="episodes"></div>
+    <div class="row film-step">
+      <button id="workPrev">← 上一部</button><p class="meta" id="workMeta"></p><button id="workNext">下一部 →</button>
+    </div>
+    <p id="workSummary"></p>
+  </dialog>
+  <dialog id="gameDialog" closedby="any" aria-labelledby="gameTitle">
+    <header class="row"><h2 id="gameTitle"></h2><button data-close>退出试玩</button></header>
+    <div id="fullStage"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffdc4b">
+<title>撕个干净！</title>
+<link rel="stylesheet" href="./play.css">
+</head>
+<body>
+<svg class="sprites" aria-hidden="true"><defs>
+<symbol id="roll" viewBox="0 0 100 100">
+<g fill="#ff7954" stroke="#29251f" stroke-width="3.9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M41 13a29 33 0 0 1 19 64L28 78 25 20Z" fill="#f45c3c"/><ellipse cx="35" cy="46" rx="28" ry="33"/><ellipse cx="34" cy="45" rx="14" ry="18" fill="#fffbe5"/><path d="M36 58Q23 44 37 30c-15 0-21 24-1 28" fill="#26221d"/><path d="M35 79c18-4 25-18 50-12l10 25c-23-8-33 9-60-13Z" fill="#ff7751"/><path d="M53 31v5m14-4v5m-13 8q6 10 12 0M12 13l-4-6m13 1 2-5" fill="none"/>
+<path d="M14 44q0-17 14-23" stroke="#ffac84" fill="none"/></g>
+</symbol>
+<symbol id="pauseI" viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="4"/></symbol>
+<symbol id="loud" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="muteI" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path fill="#ffe24a" d="M9 17c0-4-4-4.5-4-9a7 7 0 0 1 14 0c0 4.5-4 5-4 9Z"/><path d="M10 21h4m-2-4v-5l-2-2m2 2 2-2"/></symbol>
+<symbol id="calendar" viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="23" fill="#fffbf4" rx="4"/><path fill="#fa6043" d="M3 14V9q0-3 4-3h18q4 0 4 3v5Z"/><path d="M9 3v6m14-6v6M10 20v.2M16 20v.2M22 20v.2M10 24v.2M16 24v.2"/></symbol>
+<symbol id="book" viewBox="0 0 32 32"><path fill="#fffaf0" d="M5 5h22v23H5z"/><path fill="#799ffb" d="M6 3h20a2 2 0 0 1 2 2v18H10q-5 0-5 3V6Z"/><path d="M5 26q0 3 5 3h18M10 4v19"/><path fill="#fff4bb" stroke-width="1.5" d="m19 7 2 4 4 .5-3 3.2.6 4.1-3.6-2-4 2 .9-4.4-3-2.9 4.4-.6Z"/></symbol>
+<symbol id="sprint" viewBox="0 0 32 32"><circle cx="16" cy="18" r="12" fill="#aff3ce"/><path d="M13 2h6m-3 0v4m10 3 2-2M5 9 3 7"/><path fill="#ffef75" stroke-width="1.7" d="m18 9-8 10h5l-1 7 8-10h-5Z"/></symbol>
+<symbol id="resetI" viewBox="0 0 24 24"><path d="M4 5v6h6M4 10a8.5 8.5 0 1 1 .6 6"/></symbol>
+<symbol id="crossI" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="hand" viewBox="0 0 32 32"><path d="M4 9q-1-6 6-6m0 0q6 0 6 5" fill="none"/><path fill="#fff9e5" d="M8 19 8 8a2.3 2.3 0 0 1 4.6 0v7-3c0-3 4.6-3 4.6 0v3-2c0-2.5 4.6-2.5 4.6 0v3-1c0-2.6 4.8-2.6 4.8.4V21q0 8-7 8h-5q-4 0-6-3l-5-7c-2-3 2-5 5 0Z"/></symbol>
+<symbol id="closeup" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
+</defs></svg>
+<div class="table" aria-hidden="true">
+<div class="pencil"><i></i></div><div class="edgeRoll"></div>
+<div class="paperclip"></div><div class="scrap"></div>
+</div>
+<div id="stage">
+<header><div class="brand"><svg class="mascot"><use href="#roll"/></svg><h1>撕个干净！</h1></div>
+<div class="controls">
+<button id="sound" class="round" aria-label="关闭音效"><svg><use href="#loud"/></svg></button>
+<button id="pause" class="round" aria-label="暂停"><svg><use href="#pauseI"/></svg></button>
+</div></header>
+<main>
+<section id="sheet">
+<div id="punch"></div>
+<div class="status">
+<button id="level" aria-label="选择关卡"><span id="lv">第 01 关</span><svg><use href="#down"/></svg></button>
+<div id="dots"></div><span id="meter" aria-live="polite"></span>
+<button id="hint"><svg><use href="#bulb"/></svg>提示</button>
+</div>
+<div id="field"><canvas id="play" width="720" height="924" aria-label="先撕最上面的胶带，按住任一端，沿着胶带轻划" tabindex="0"></canvas>
+<div id="reward" hidden><div id="rewardTitle"></div><div id="rewardName"></div><div id="rewardText"></div>
+<div id="act"><button id="saveCard">纪念卡</button><button class="hot" id="next">下一关</button></div></div>
+</div>
+</section>
+</main>
+<div id="note"><svg><use href="#hand"/></svg><span id="msg" role="status">从最上面那条开始，顺着胶带撕</span></div>
+<footer>
+<button id="album"><svg><use href="#book"/></svg><span>收藏册</span><i id="new" hidden></i></button>
+<button id="daily"><svg><use href="#calendar"/></svg><span>每日一撕</span></button>
+<button id="speed"><svg><use href="#sprint"/></svg><span>极速挑战</span></button>
+</footer>
+</div>
+<div id="overlay" hidden><section id="dialog" role="dialog" aria-modal="true" aria-labelledby="head"><div class="cap"><h2 id="head"></h2><button class="round" id="close" aria-label="关闭"><svg><use href="#crossI"/></svg></button></div><div id="panel"></div></section></div>
+<div id="toast" hidden aria-live="polite"></div>
+<script src="./host.js"></script>
+<script src="./levels.js"></script>
+<script src="./stickers.js"></script>
+<script src="./washi.js"></script>
+<script src="./sound.js"></script>
+<script src="./play.js"></script>
+</body>
+</html>
